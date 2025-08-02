@@ -57,7 +57,7 @@ class MenuActionEvent {
                     ),
                   ),
                   TextSpan(
-                    text: ' foi Selecionado',
+                    text: ' foi selecionado',
                     style: TextStyle(
                         color: const Color(0xFF354B66),
                         fontWeight: FontWeight.w500,
@@ -76,7 +76,9 @@ class MenuActionEvent {
                     width: width * 0.35,
                     height: height * 0.06,
                     child: ElevatedButton(
-                        style: const ButtonStyle(),
+                        style: const ButtonStyle(
+                            backgroundColor:
+                                WidgetStatePropertyAll(Colors.amber)),
                         onPressed: () {
                           edidtingFunction();
                         },
@@ -89,6 +91,9 @@ class MenuActionEvent {
                     width: width * 0.35,
                     height: height * 0.06,
                     child: ElevatedButton(
+                        style: const ButtonStyle(
+                            backgroundColor:
+                                WidgetStatePropertyAll(Colors.red)),
                         onPressed: () {
                           deletFunction();
                           Navigator.pop(context);

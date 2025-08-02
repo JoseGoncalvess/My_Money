@@ -20,7 +20,6 @@ class _DtailsPageState extends State<DtailsPage> {
     List<Widget> tab = [
       const WalletButtompage(),
       const DetailButtompage(),
-      const GraficButtompag(),
     ];
     final height = MediaQuery.of(context).size.height;
     return Scaffold(
@@ -30,6 +29,16 @@ class _DtailsPageState extends State<DtailsPage> {
             padding: EdgeInsets.only(left: 30.0),
             child: Text('Financeiro Detalhado'),
           ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.bar_chart_sharp),
+              onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const GraficButtompag(),
+                  )),
+            ),
+          ],
         ),
         bottomNavigationBar: BottomNavigationBar(
           elevation: 1,
@@ -51,10 +60,6 @@ class _DtailsPageState extends State<DtailsPage> {
                 tooltip: 'Suas Movimentações',
                 label: 'Dealhes',
                 icon: Icon(Icons.list_rounded)),
-            BottomNavigationBarItem(
-                tooltip: 'Analise Dos Dados',
-                label: 'Graficos',
-                icon: Icon(Icons.pie_chart_rounded))
           ],
           onTap: (index) {
             setState(() {

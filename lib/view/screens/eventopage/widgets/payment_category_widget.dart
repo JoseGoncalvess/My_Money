@@ -6,12 +6,11 @@ class PaymentCategoryWidget extends StatefulWidget {
   final IconData icon;
   final Function() onpressed;
   const PaymentCategoryWidget(
-      {Key? key,
+      {super.key,
       required this.name,
       required this.icon,
       required this.onpressed,
-      required this.color})
-      : super(key: key);
+      required this.color});
 
   @override
   State<PaymentCategoryWidget> createState() => _PaymentCategoryWidgetState();

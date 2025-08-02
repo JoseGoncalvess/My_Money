@@ -3,15 +3,15 @@ import 'package:my_money/controller/helprs/mixins/validador_mixin.dart';
 import '../evento_controller.dart';
 
 class RowInfoformWidget extends StatefulWidget {
+  const RowInfoformWidget(
+      {super.key,
+      required this.valorController,
+      required this.timeTble,
+      required this.datevalue});
+
   final Function? timeTble;
   final String datevalue;
   final TextEditingController valorController;
-  const RowInfoformWidget(
-      {Key? key,
-      required this.valorController,
-      required this.timeTble,
-      required this.datevalue})
-      : super(key: key);
 
   @override
   State<RowInfoformWidget> createState() => _RowInfoformWidgetState();

@@ -2,18 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:my_money/controller/alert_state_payment.dart';
 
 class CardInfoWidget extends StatelessWidget {
+  const CardInfoWidget(
+      {super.key,
+      required this.nameinfo,
+      required this.valueinfo,
+      required this.icon,
+      required this.state});
+
   final String nameinfo;
   final String valueinfo;
   final IconData icon;
   final String state;
-
-  const CardInfoWidget(
-      {Key? key,
-      required this.nameinfo,
-      required this.valueinfo,
-      required this.icon,
-      required this.state})
-      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -53,9 +53,8 @@ class _EventoPageState extends State<EventoPage> with TickerProviderStateMixin {
 
   @override
   void dispose() {
-    parcelcontroller.dispose();
-
     super.dispose();
+    parcelcontroller.dispose();
   }
 
   @override

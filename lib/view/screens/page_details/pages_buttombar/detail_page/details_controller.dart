@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:my_money/controller/interface_data.dart';
 import 'package:my_money/model/evento_model.dart';
@@ -29,15 +28,15 @@ class DetailsController extends ValueNotifier<List<Evento>> {
   bool get loading => loading$.value;
   //
 
-  onpagechange({required int pagenum}) {
+  void onpagechange({required int pagenum}) {
     month.value = months[pagenum];
     _page$.value = pagenum;
     getInfoMoth(pagenum: pagenum);
 
-    log('("Current Page: +${page.toString()})');
+    // log('("Current Page: +${page.toString()})');
   }
 
-  getmes({required String data}) {
+  String getmes({required String data}) {
     var ldata = data.split('/')[1];
 
     return ldata;
@@ -64,9 +63,9 @@ class DetailsController extends ValueNotifier<List<Evento>> {
     loading$.value = true;
   }
 
-  initialPage(int refmonth) {
+  void initialPage(int refmonth) {
     _page$.value = refmonth;
     month.value = months[refmonth];
-    getInfoMoth(pagenum: refmonth); // ta ok
+    getInfoMoth(pagenum: refmonth);
   }
 }

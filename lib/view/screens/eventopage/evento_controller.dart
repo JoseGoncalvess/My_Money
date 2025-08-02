@@ -27,7 +27,7 @@ class EventoController extends ValueNotifier<String> {
         });
   }
 
-  setdate({required String date}) {
+  void setdate({required String date}) {
     newdate.value = data.fdata(dataTme: date.toString());
     value;
 

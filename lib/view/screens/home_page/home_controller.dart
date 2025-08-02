@@ -16,7 +16,7 @@ class HomeController extends ValueNotifier<List<Evento>> {
     prefs.getListEventos(key: key).then((v) => {value = v});
   }
 
-  saveEvent({required String key, required Evento evento}) async {
+  Future<void> saveEvent({required String key, required Evento evento}) async {
     prefs
         .saveNewEvent(key: key, evento: evento)
         .then((value) => getevetList(key: keyList));
@@ -48,7 +48,7 @@ class HomeController extends ValueNotifier<List<Evento>> {
     return userAvatar.value = await prefs.getMoneyUser(key: key);
   }
 
-  sumValue({required List<Evento> eventos}) async {
+  Future<void> sumValue({required List<Evento> eventos}) async {
     double soma = 0;
     String userSaldo = await getMoney(key: keyUserMoney);
     for (var e in eventos) {

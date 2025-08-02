@@ -41,13 +41,15 @@ class SharedPrefs {
   }
 
   ///METODO PARA SALVAR USER NAME
-  setUserName({required String nameUser, required String key}) async {
+  Future<void> setUserName(
+      {required String nameUser, required String key}) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(key, nameUser);
   }
 
   /// METODO PARA SALVAR USER MONEY
-  setUserMoney({required String moneyUser, required String key}) async {
+  Future<void> setUserMoney(
+      {required String moneyUser, required String key}) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(key, moneyUser);
   }

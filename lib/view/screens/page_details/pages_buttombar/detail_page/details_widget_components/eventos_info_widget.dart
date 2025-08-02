@@ -1,22 +1,21 @@
 import 'package:flutter/material.dart';
 
 class EventosInfoWidget extends StatelessWidget {
+  const EventosInfoWidget(
+      {super.key,
+      required this.namepayment,
+      required this.value,
+      required this.eventnumber,
+      required this.icon,
+      required this.w,
+      required this.h});
+
   final String namepayment;
   final String value;
   final String eventnumber;
   final IconData icon;
   final double w;
   final double h;
-
-  const EventosInfoWidget(
-      {Key? key,
-      required this.namepayment,
-      required this.value,
-      required this.eventnumber,
-      required this.icon,
-      required this.w,
-      required this.h})
-      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

@@ -43,13 +43,6 @@ class _DetailButtompageState extends State<DetailButtompage>
   }
 
   @override
-  void dispose() {
-    super.dispose();
-    _detailsController.dispose();
-    _pageController.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;

@@ -74,9 +74,8 @@ class _EditingPageState extends State<EditingPage>
 
   @override
   void dispose() {
-    parcelcontroller.dispose();
-
     super.dispose();
+    parcelcontroller.dispose();
   }
 
   @override

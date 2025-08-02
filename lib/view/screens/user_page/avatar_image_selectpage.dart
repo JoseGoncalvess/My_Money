@@ -6,7 +6,7 @@ import 'avatar_select_components/avatar_select_controller.dart';
 import 'avatar_select_components/card_avatar_select_widget.dart';
 
 class AvatarImageSelectpage extends StatefulWidget {
-  const AvatarImageSelectpage({Key? key}) : super(key: key);
+  const AvatarImageSelectpage({super.key});
 
   @override
   State<AvatarImageSelectpage> createState() => _AvatarImageSelectpageState();
@@ -37,7 +37,6 @@ class _AvatarImageSelectpageState extends State<AvatarImageSelectpage> {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
-    //final width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xff4F4D8C),

@@ -5,8 +5,7 @@ class LogoInlineWidget extends StatefulWidget {
   final double imagescale;
 
   const LogoInlineWidget(
-      {Key? key, required this.fontsiz, required this.imagescale})
-      : super(key: key);
+      {super.key, required this.fontsiz, required this.imagescale});
 
   @override
   State<LogoInlineWidget> createState() => _LogoInlineWidgetState();

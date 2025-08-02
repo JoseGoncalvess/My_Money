@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
 class NewItemWidget extends StatelessWidget {
+  const NewItemWidget(
+      {super.key,
+      required this.mensseger,
+      required this.colortext,
+      required this.coloricon});
+
   final String mensseger;
   final Color colortext;
   final Color coloricon;
-  const NewItemWidget(
-      {Key? key,
-      required this.mensseger,
-      required this.colortext,
-      required this.coloricon})
-      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

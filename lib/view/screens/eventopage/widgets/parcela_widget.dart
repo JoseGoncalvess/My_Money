@@ -7,10 +7,10 @@ class ParcelaWidget extends StatefulWidget {
   final String pacelValue;
 
   const ParcelaWidget({
-    Key? key,
+    super.key,
     required this.parcelaController,
     required this.pacelValue,
-  }) : super(key: key);
+  });
 
   @override
   State<ParcelaWidget> createState() => _ParcelaWidgetState();

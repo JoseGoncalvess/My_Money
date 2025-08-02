@@ -18,7 +18,7 @@ class UserController extends ValueNotifier<bool> {
     log('User Salvo com sucesso');
   }
 
-  lodUser({required String key}) async {
+  Future<void> lodUser({required String key}) async {
     prefs.getNameUser(key: key).then((v) => {
           if (v != '' && v != null) {value = true}
         });

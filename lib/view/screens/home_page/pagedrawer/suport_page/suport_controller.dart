@@ -3,7 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 class SuportController {
   //FUNÇÃO FUTURA QUE EXECUTA A URL
-  emailLaucher(
+  Future<void> emailLaucher(
       {required BuildContext context,
       required String assunto,
       required String corpo}) async {
@@ -15,6 +15,7 @@ class SuportController {
     //EXECUTO ENVIO TRAVEZ DO APP EMAIL
     await launchUrl(url, mode: LaunchMode.externalApplication).then((value) => {
           showDialog(
+            // ignore: use_build_context_synchronously
             context: context,
             builder: (context) => AlertDialog(
               backgroundColor: Colors.white,
@@ -33,10 +34,10 @@ class SuportController {
               actions: [
                 ElevatedButton(
                     style: ButtonStyle(
-                        minimumSize: MaterialStateProperty.all(Size(
+                        minimumSize: WidgetStateProperty.all(Size(
                             MediaQuery.sizeOf(context).width * 0.4,
                             MediaQuery.sizeOf(context).height * 0.05)),
-                        backgroundColor: const MaterialStatePropertyAll<Color>(
+                        backgroundColor: const WidgetStatePropertyAll<Color>(
                             Color(0xff5F5DA6))),
                     onPressed: () {
                       Navigator.pop(context);

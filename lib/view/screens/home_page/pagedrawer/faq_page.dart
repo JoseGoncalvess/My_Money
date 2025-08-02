@@ -4,7 +4,7 @@ import 'package:my_money/controller/interface_data.dart';
 import '../../../widgets/container_faq_widget.dart';
 
 class FaqPage extends StatefulWidget {
-  const FaqPage({Key? key}) : super(key: key);
+  const FaqPage({super.key});
 
   @override
   State<FaqPage> createState() => _FaqPageState();

@@ -44,7 +44,7 @@ class _FormUserdProfileWidgetState extends State<FormUserdProfileWidget>
                   validator: (value) => combvalidator(
                     validator: [
                       () => isempyt(
-                          msg: 'Ops, Como você se cham mesmo ?', value: value),
+                          msg: 'Ops, Como você se chama mesmo ?', value: value),
                       () =>
                           islengthMin(value, 'O que acha de um nome maior?', 2),
                       () => isContainNuber(
@@ -52,7 +52,7 @@ class _FormUserdProfileWidgetState extends State<FormUserdProfileWidget>
                     ],
                   ),
                   style: TextStyle(
-                      color: const Color(0xff4F4D8C).withOpacity(0.6),
+                      color: const Color.fromARGB(177, 79, 77, 140),
                       decorationThickness: 0.0,
                       fontWeight: FontWeight.w600),
                   controller: _nameController,
@@ -69,7 +69,7 @@ class _FormUserdProfileWidgetState extends State<FormUserdProfileWidget>
                       ),
                       hintText: 'Olá, Me chamo...',
                       hintStyle: TextStyle(
-                        color: const Color(0xff4F4D8C).withOpacity(0.6),
+                        color: const Color.fromARGB(193, 79, 77, 140),
                         fontWeight: FontWeight.bold,
                       ),
                       filled: true,
@@ -100,7 +100,7 @@ class _FormUserdProfileWidgetState extends State<FormUserdProfileWidget>
                     ],
                   ),
                   style: TextStyle(
-                      color: const Color(0xff4F4D8C).withOpacity(0.6),
+                      color: const Color.fromARGB(177, 79, 77, 140),
                       decorationThickness: 0.0,
                       fontWeight: FontWeight.w600),
                   controller: _moneyController,
@@ -117,7 +117,7 @@ class _FormUserdProfileWidgetState extends State<FormUserdProfileWidget>
                       ),
                       hintText: 'Meu patrimonio atual é ...',
                       hintStyle: TextStyle(
-                        color: const Color(0xff4F4D8C).withOpacity(0.6),
+                        color: const Color.fromARGB(187, 79, 77, 140),
                         fontWeight: FontWeight.bold,
                       ),
                       filled: true,

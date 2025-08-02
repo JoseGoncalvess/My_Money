@@ -43,7 +43,7 @@ class _CreatePerfilState extends State<CreatePerfil> {
                 Flexible(
                   child: Text(
                     textAlign: TextAlign.center,
-                    'Falta pouco para você está controle\n da sua vida financeira!',
+                    'Falta pouco para você está no controle\n da sua vida financeira!',
                     style: TextStyle(
                         fontSize: height * 0.018, fontWeight: FontWeight.w600),
                   ),

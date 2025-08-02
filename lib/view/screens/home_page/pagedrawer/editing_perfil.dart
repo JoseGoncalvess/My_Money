@@ -11,15 +11,15 @@ import '../../user_page/widget/avatar_select.dart';
 import '../home_page.dart';
 
 class EditingPerfil extends StatefulWidget {
+  const EditingPerfil(
+      {super.key,
+      required this.name,
+      required this.totalmoney,
+      required this.profileimg});
+
   final String name;
   final String totalmoney;
   final String profileimg;
-  const EditingPerfil(
-      {Key? key,
-      required this.name,
-      required this.totalmoney,
-      required this.profileimg})
-      : super(key: key);
 
   @override
   State<EditingPerfil> createState() => _EditingPerfilState();
@@ -166,7 +166,7 @@ class _EditingPerfilState extends State<EditingPerfil> {
                           child: CustomFormfielWidget(
                               backgrou: Colors.white,
                               border: Colors.white,
-                              cortext: const Color(0xff4F4D8C).withOpacity(0.6),
+                              cortext: const Color.fromARGB(176, 79, 77, 140),
                               controller: _namecontroller,
                               keybordtype: TextInputType.text,
                               internlabel: nameperfil.toUpperCase()),
@@ -177,7 +177,7 @@ class _EditingPerfilState extends State<EditingPerfil> {
                           child: CustomFormfielWidget(
                               backgrou: Colors.white,
                               border: Colors.white,
-                              cortext: const Color(0xff4F4D8C).withOpacity(0.6),
+                              cortext: const Color(0xB84F4D8C),
                               controller: _moneycontroller,
                               keybordtype: TextInputType.number,
                               internlabel: 'R\$ $moneyperfil'),

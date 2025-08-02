@@ -20,7 +20,7 @@ class GraficController {
   //
   final state = ValueNotifier<String>("1");
 
-  getcategorylist({required List<Evento> list}) {
+  void getcategorylist({required List<Evento> list}) {
     List<CategoryEvent> catList = [];
     for (var e in list) {
       catList.add(CategoryEvent(

@@ -14,14 +14,16 @@ mixin ValidadorMixin {
   }
 
   String? islengthMin(String? value, String? msg, int length) {
-    if (value!.length < length)
+    if (value!.length < length) {
       return msg ?? 'Acredio que o nome informado é pequeno, não ?';
+    }
     return null;
   }
 
   String? islengthMax(String? value, String? msg, int length) {
-    if (value!.length > length)
+    if (value!.length > length) {
       return msg ?? 'Acredio que o nome informado é pequeno, não ?';
+    }
     return null;
   }
 

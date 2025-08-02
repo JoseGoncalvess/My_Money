@@ -1,7 +1,10 @@
+// Importações podem ficar aqui.
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
@@ -18,22 +21,41 @@ android {
     kotlinOptions { jvmTarget = JavaVersion.VERSION_11.toString() }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID
-        // (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.JGdev.my_money"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 21
         targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    // --- BLOCO IMPORTANTE: A leitura do key.properties foi MOVIDA para AQUI! ---
+    // Este arquivo (key.properties) deve estar em 'seu_projeto/android/key.properties'
+    // E DEVE ser adicionado ao .gitignore!
+    val keystoreProperties = Properties()
+    val keystorePropertiesFile = rootProject.file("key.properties")
+
+    if (keystorePropertiesFile.exists()) {
+        keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    } else {
+        // Opcional: Adicione um log ou erro se o arquivo não for encontrado
+        // Isso pode ajudar no debug se o problema for a localização do key.properties
+        println("ATENÇÃO: Arquivo key.properties não encontrado em ${keystorePropertiesFile.absolutePath}")
+    }
+    // --- FIM DO BLOCO MOVIDO ---
+
+    signingConfigs {
+        create("release") {
+            keyAlias = keystoreProperties["keyAlias"] as String
+            keyPassword = keystoreProperties["keyPassword"] as String
+            // --- ATENÇÃO: AQUI APONTAMOS PARA C:/dev/ + o nome do arquivo do key.properties ---
+            storeFile = file("C:/dev/${keystoreProperties["storeFile"] as String}")
+            storePassword = keystoreProperties["storePassword"] as String
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 }

@@ -6,13 +6,14 @@ class ContainerFaqWidget extends StatefulWidget {
 
   final String doubt;
   final String ress;
+
   const ContainerFaqWidget({
-    Key? key,
+    super.key,
     required this.onselect,
     required this.onpressed,
     required this.doubt,
     required this.ress,
-  }) : super(key: key);
+  });
 
   @override
   State<ContainerFaqWidget> createState() => _ContainerFaqWidgetState();

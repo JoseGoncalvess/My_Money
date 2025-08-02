@@ -1,36 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:my_money/model/shared_preferences.dart';
-import 'package:my_money/view/screens/home_page/home_controller.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
-import '../grafic_controller.dart';
 import '../models/category_event.dart';
 import 'custom_alert.dart';
 
 class GraficCategoryWidget extends StatefulWidget {
-  const GraficCategoryWidget({Key? key}) : super(key: key);
+  final List<CategoryEvent> listCategory;
+  const GraficCategoryWidget({
+    super.key,
+    required this.listCategory,
+  });
 
   @override
   State<GraficCategoryWidget> createState() => _GraficCategoryWidgetState();
 }
 
-@override
 class _GraficCategoryWidgetState extends State<GraficCategoryWidget> {
-  GraficController graficController = GraficController();
-  HomeController homeController = HomeController();
-
-  @override
-  void initState() {
-    super.initState();
-    homeController.addListener(() {
-      setState(() {});
-    });
-    graficController.listcategory.addListener(() {
-      setState(() {});
-    });
-    homeController.getevetList(key: keyList).then((value) =>
-        {graficController.getcategorylist(list: homeController.value)});
-  }
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
@@ -45,7 +29,7 @@ class _GraficCategoryWidgetState extends State<GraficCategoryWidget> {
       child: Column(
         children: [
           Text(
-            'Dispesa por Categoria',
+            'Despesa por Categoria',
             style: TextStyle(
                 color: const Color(0xff5F5DA6),
                 fontWeight: FontWeight.bold,
@@ -57,35 +41,32 @@ class _GraficCategoryWidgetState extends State<GraficCategoryWidget> {
                 //color: Colors.amber,
                 width: width * 0.97,
                 height: height * 0.34,
-                child: ValueListenableBuilder<List<CategoryEvent>>(
-                  valueListenable: graficController.listcategory,
-                  builder: (context, value, child) => value.isEmpty
-                      ? const CustomAlert(
-                          icon: Icons.app_registration_rounded,
-                          mensseger: 'Sem Registros de Eventos',
-                        )
-                      : SfCircularChart(
-                          legend: Legend(
+                child: widget.listCategory.isEmpty
+                    ? const CustomAlert(
+                        icon: Icons.app_registration_rounded,
+                        mensseger: 'Sem Registros de Eventos',
+                      )
+                    : SfCircularChart(
+                        legend: Legend(
+                            isVisible: true,
+                            textStyle:
+                                const TextStyle(color: Color(0xff5F5DA6)),
+                            overflowMode: LegendItemOverflowMode.wrap),
+                        series: <CircularSeries>[
+                          PieSeries<CategoryEvent, String>(
+                            dataSource: widget.listCategory,
+                            xValueMapper: (CategoryEvent data, _) =>
+                                data.category,
+                            yValueMapper: (CategoryEvent data, _) => data.valeu,
+                            dataLabelSettings: const DataLabelSettings(
                               isVisible: true,
-                              textStyle:
-                                  const TextStyle(color: Color(0xff5F5DA6)),
-                              overflowMode: LegendItemOverflowMode.wrap),
-                          series: <CircularSeries>[
-                            PieSeries<CategoryEvent, String>(
-                              dataSource: value,
-                              xValueMapper: (CategoryEvent data, _) =>
-                                  data.category,
-                              yValueMapper: (CategoryEvent data, _) =>
-                                  data.valeu,
-                              dataLabelSettings: const DataLabelSettings(
-                                isVisible: true,
-                                color: Color(0xff5F5DA6),
-                              ),
-                              enableTooltip: true,
+                              color: Color(0xff5F5DA6),
                             ),
-                          ],
-                        ),
-                ),
+                            enableTooltip: true,
+                            animationDuration: 1000,
+                          ),
+                        ],
+                      ),
               )
             ],
           )

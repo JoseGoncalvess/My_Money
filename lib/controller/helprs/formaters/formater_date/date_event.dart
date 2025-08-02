@@ -30,7 +30,7 @@ class DateEvent {
     return date;
   }
 
-  getMonth({required String date}) {
+  String getMonth({required String date}) {
     var item = date.split('/');
     switch (item[1]) {
       case '01':

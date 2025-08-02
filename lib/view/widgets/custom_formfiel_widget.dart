@@ -11,14 +11,14 @@ class CustomFormfielWidget extends StatefulWidget {
   final Color border;
 
   const CustomFormfielWidget({
-    Key? key,
+    super.key,
     required this.internlabel,
     required this.keybordtype,
     required this.controller,
     required this.cortext,
     required this.backgrou,
     required this.border,
-  }) : super(key: key);
+  });
 
   @override
   State<CustomFormfielWidget> createState() => _CustomFormfielWidgetState();
